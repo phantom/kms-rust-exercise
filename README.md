@@ -1,15 +1,18 @@
-# KMS Exercise
+_# KMS Exercise
 
 ## Overview
 
 This repository contains a coding exercise for implementing a **private KMS import/export service**.
 
+> **⚠️ CANDIDATE TASK**: This repository provides a skeleton structure with basic services. Your task is to implement
+> the private key import/export functionality as specified below.
+
 ### **High-level goal**
 
-Implement a **private KMS import/export service** that lets a client:
+**YOU NEED TO IMPLEMENT** a **private KMS import/export service** that lets a client:
 
 1. **Start an import session** → receive an *ImportEnvelope* and session public key.
-2. **Finish the import** → TEE decrypts material, stores it encrypted under the TEE master key, returns a wallet_id.
+2. **Finish the import** → TEE decrypts material, stores it encrypted under the Secure Key, returns a wallet_id.
 3. **Export** that wallet encrypted for any caller-supplied P-256 public key.
 
 ### **Mandatory crypto rules**
@@ -51,7 +54,7 @@ This project implements the KMS service with a clear trust boundary separation:
     - Symmetric encryption/decryption (AES-GCM)
     - Public key exposure for client verification
     - Secure cryptographic operations isolation
-    - **All SecureRuntime.trustedEnvExec calls happen here**
+    - **All secure-environment service calls happen here**
 
 ### 2. KMS API Service (`src/projects/kms-api/`)
 
@@ -101,14 +104,39 @@ cargo run --bin client-example
 
 ## Implementation Requirements
 
-Your implementation should include:
+**CANDIDATE TODO**: You need to implement the following API endpoints and functionality:
 
-1. **Import Session Initiation**: Generate session keys and return import envelope
-2. **Import Completion**: Decrypt imported material and store securely
-3. **Export Functionality**: Export wallets encrypted for caller's public key
-4. **Secure Execution**: All cryptographic operations must run within SecureRuntime.trustedEnvExec
-5. **TEE Master Key**: Single key for encrypting wallet data at rest
-6. **Trust Boundary**: KMS API must never perform crypto operations - only coordinate with secure environment
+### Required KMS API Endpoints (to implement in `src/projects/kms-api/`)
+
+1. **`POST /start_import`** - Start an import session
+    - Generate session keys in secure environment
+    - Return ImportEnvelope and session public key
+
+2. **`POST /finish_import`** - Complete the import process
+    - Decrypt imported material using session keys
+    - Store wallet data encrypted under Secure Key
+    - Return wallet_id for future exports
+
+3. **`POST /export`** - Export wallet data
+    - Decrypt wallet using Secure Key
+    - Re-encrypt for caller's supplied P-256 public key
+    - Return encrypted wallet data
+
+### Required Secure Environment Functions (to implement in `src/projects/secure-environment/`)
+
+1. **Session Key Generation**: Generate ephemeral P-256 key pairs for import sessions
+2. **ImportEnvelope Creation**: Create ECIES-encrypted envelopes for secure import
+3. **Wallet Storage**: Encrypt/decrypt wallet data using Secure Key (AES-GCM)
+4. **Export Encryption**: Re-encrypt wallet data for caller's public key using ECIES
+5. **Optional**: Proof generation for TEE-generated session keys
+
+### Implementation Rules
+
+- **Secure Execution**: All cryptographic operations must run within secure-environment service
+- **Secure Key**: Single key for encrypting wallet data at rest
+- **Trust Boundary**: KMS API must never perform crypto operations - only coordinate with secure environment
+- **ECIES**: Use for asymmetric encryption (session keys, export encryption)
+- **AES-GCM**: Use for symmetric encryption (wallet storage)
 
 ## Security Features
 
