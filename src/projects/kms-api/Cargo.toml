@@ -1,0 +1,17 @@
+[package]
+name = "kms-api"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "kms-api"
+path = "src/main.rs"
+
+[dependencies]
+axum.workspace = true
+tokio = { version = "1.0", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+reqwest = { version = "0.11", features = ["json"] }
+base64.workspace = true
+chrono = { version = "0.4", features = ["serde"] }

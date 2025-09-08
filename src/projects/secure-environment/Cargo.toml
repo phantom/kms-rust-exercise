@@ -1,0 +1,13 @@
+[package]
+name = "secure-environment"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+secure-key = { path = "../../libs/secure-key" }
+rand = "0.9.2"
+axum.workspace = true
+tokio = { version = "1.0", features = ["full"] }
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+base64.workspace = true
