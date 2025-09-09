@@ -56,6 +56,8 @@ This project implements the KMS service with a clear trust boundary separation:
     - Secure cryptographic operations isolation
     - **All secure-environment service calls happen here**
 
+> **📝 IMPLEMENTATION NOTE**: Check the `src/libs/secure-key/` implementation as this provides the root key provisioned to the secure-environment service.
+
 ### 2. KMS API Service (`src/projects/kms-api/`)
 
 **Untrusted Component** - API Coordinator
