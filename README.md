@@ -22,7 +22,8 @@ This repository contains a coding exercise for implementing a **private KMS impo
 - Bonus points: Add an optional *proof* so clients can verify the TEE really generated the session key.
 
 > You can assume that authentication has already been handled by another system. There's also no need to link any user
-> private keys - just treat the database as if it's personal to the user making the call.
+> private keys - just treat the database as if it's personal to the user making the call. In other words, feel free to
+> pass a `user_id` parameter to the API but you don't need to implement any authentication or user management.
 
 ## Architecture Overview
 
