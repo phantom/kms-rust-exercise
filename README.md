@@ -102,42 +102,6 @@ cargo run --bin kms-api
 cargo run --bin client-example
 ```
 
-## Implementation Requirements
-
-**CANDIDATE TODO**: You need to implement the following API endpoints and functionality:
-
-### Required KMS API Endpoints (to implement in `src/projects/kms-api/`)
-
-1. **`POST /start_import`** - Start an import session
-    - Generate session keys in secure environment
-    - Return ImportEnvelope and session public key
-
-2. **`POST /finish_import`** - Complete the import process
-    - Decrypt imported material using session keys
-    - Store wallet data encrypted under Secure Key
-    - Return wallet_id for future exports
-
-3. **`POST /export`** - Export wallet data
-    - Decrypt wallet using Secure Key
-    - Re-encrypt for caller's supplied P-256 public key
-    - Return encrypted wallet data
-
-### Required Secure Environment Functions (to implement in `src/projects/secure-environment/`)
-
-1. **Session Key Generation**: Generate ephemeral P-256 key pairs for import sessions
-2. **ImportEnvelope Creation**: Create ECIES-encrypted envelopes for secure import
-3. **Wallet Storage**: Encrypt/decrypt wallet data using Secure Key (AES-GCM)
-4. **Export Encryption**: Re-encrypt wallet data for caller's public key using ECIES
-5. **Optional**: Proof generation for TEE-generated session keys
-
-### Implementation Rules
-
-- **Secure Execution**: All cryptographic operations must run within secure-environment service
-- **Secure Key**: Single key for encrypting wallet data at rest
-- **Trust Boundary**: KMS API must never perform crypto operations - only coordinate with secure environment
-- **ECIES**: Use for asymmetric encryption (session keys, export encryption)
-- **AES-GCM**: Use for symmetric encryption (wallet storage)
-
 ## Security Features
 
 ### 1. **Trust Boundary Enforcement**
