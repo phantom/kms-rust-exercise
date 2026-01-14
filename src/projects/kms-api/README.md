@@ -7,7 +7,7 @@
 
 ## Overview
 
-The KMS API Service is the **untrusted component** of the KMS architecture. It runs on port 3002 and acts as a
+The KMS API Service is the **untrusted component** of the KMS architecture. It runs on port 5002 and acts as a
 coordinator between clients and the secure environment, providing a client-facing API while ensuring all cryptographic
 operations are delegated to the trusted secure environment.
 
@@ -31,9 +31,9 @@ operations are delegated to the trusted secure environment.
 
 ## Configuration
 
-- **Port**: 3002
-- **Bind Address**: 0.0.0.0:3002
-- **Secure Environment URL**: http://localhost:3000
+- **Port**: 5002
+- **Bind Address**: 0.0.0.0:5002
+- **Secure Environment URL**: http://localhost:5001
 
 ## Running the Service
 
@@ -57,7 +57,7 @@ cargo run --bin kms-api
 ## Architecture Flow
 
 ```
-Client → KMS API (port 3002) → Secure Environment (port 3000)
+Client → KMS API (port 5002) → Secure Environment (port 5001)
        ←                    ←
 ```
 

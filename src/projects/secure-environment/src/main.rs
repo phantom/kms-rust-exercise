@@ -80,7 +80,7 @@ async fn main() {
         .route("/decrypt", post(decrypt_handler))
         .with_state(secure_key);
 
-    let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await.unwrap();
-    println!("Server running on http://0.0.0.0:3000");
+    let listener = tokio::net::TcpListener::bind("0.0.0.0:5001").await.unwrap();
+    println!("Server running on http://0.0.0.0:5001");
     axum::serve(listener, app).await.unwrap();
 }

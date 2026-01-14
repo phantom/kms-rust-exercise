@@ -35,7 +35,7 @@ The client example demonstrates a complete round-trip workflow:
 
 ## Configuration
 
-- **KMS API URL**: http://localhost:3002
+- **KMS API URL**: http://localhost:5002
 - **Test Message**: "Hello, this is a secret message!"
 
 ## Running the Client

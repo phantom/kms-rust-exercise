@@ -32,8 +32,8 @@ This project implements the KMS service with a clear trust boundary separation:
 ```
 ┌─────────────────┐    ┌──────────────────┐    ┌─────────────────────┐
 │   Client App    │    │    KMS API       │    │ Secure Environment  │
-│   (port 3002)   │◄──►│  (untrusted)     │◄──►│    (trusted)        │
-│                 │    │   port 3002      │    │    port 3000        │
+│   (port 5002)   │◄──►│  (untrusted)     │◄──►│    (trusted)        │
+│                 │    │   port 5002      │    │    port 5001        │
 └─────────────────┘    └──────────────────┘    └─────────────────────┘
 ```
 
@@ -49,7 +49,7 @@ This project implements the KMS service with a clear trust boundary separation:
 
 **Trusted Component** - Handles all cryptographic operations
 
-- **Port**: 3000
+- **Port**: 5001
 - **Responsibilities**:
     - Key generation and management using `RootKey`
     - Symmetric encryption/decryption (AES-GCM)
@@ -64,7 +64,7 @@ This project implements the KMS service with a clear trust boundary separation:
 
 **Untrusted Component** - API Coordinator
 
-- **Port**: 3002
+- **Port**: 5002
 - **Responsibilities**:
     - Client-facing API endpoints
     - Coordination of requests to secure environment
